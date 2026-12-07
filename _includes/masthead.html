@@ -1,23 +1,32 @@
 {% include base_path %}
 
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
-          {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
+<nav class="site-nav" aria-label="Primary navigation">
+  <ul class="site-nav__list">
+    {% for link in site.data.navigation.main %}
+      {% assign href = link.url %}
+      {% assign is_active = false %}
+
+      {% if link.url contains 'http' %}
+        {% assign href = link.url %}
+      {% elsif page.url == "/" and link.url contains "/#" %}
+        {% assign href = link.url | remove_first: "/" %}
+      {% else %}
+        {% assign href = link.url | prepend: base_path %}
+      {% endif %}
+
+      {% if page.url == link.url %}
+        {% assign is_active = true %}
+      {% elsif link.url == "/year-archive/" and page.collection == "posts" %}
+        {% assign is_active = true %}
+      {% elsif link.url == "/#teaching" and page.url == "/teaching/" %}
+        {% assign is_active = true %}
+      {% elsif link.url == "/#publications" and page.url == "/publications/" %}
+        {% assign is_active = true %}
+      {% endif %}
+
+      <li class="site-nav__item">
+        <a href="{{ href }}" class="link-quiet{% if is_active %} is-active{% endif %}">{{ link.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

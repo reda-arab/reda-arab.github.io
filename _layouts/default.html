@@ -5,27 +5,21 @@ layout: compress
 {% include base_path %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="{{ site.locale | slice: 0,2 }}">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
 
   <body>
+    <main class="column">
+      {% include masthead.html %}
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+      {{ content }}
 
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
+      {% include footer.html %}
+    </main>
 
     {% include scripts.html %}
-
   </body>
 </html>

@@ -1,0 +1,9 @@
+<ul class="pub-list">
+{% for pub in site.data.publications %}
+<li class="pub-item">
+<p class="pub-item__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer" class="link">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
+<p class="pub-item__authors">{{ pub.authors }}</p>
+<p class="pub-item__meta meta">{{ pub.venue }}{% if pub.pdf %} &middot; <a href="{{ pub.pdf }}" target="_blank" rel="noopener noreferrer" class="link not-italic">pdf</a>{% endif %}{% if pub.code %} &middot; <a href="{{ pub.code }}" target="_blank" rel="noopener noreferrer" class="link not-italic">code</a>{% endif %}</p>
+</li>
+{% endfor %}
+</ul>

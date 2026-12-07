@@ -1,0 +1,98 @@
+---
+layout: default
+---
+
+{% include base_path %}
+
+<section id="about" class="section">
+  <header class="hero">
+    <div class="hero__avatar-wrap">
+      <img src="{{ base_path }}/images/{{ site.author.avatar | default: 'profile.png' }}" alt="{{ site.author.name }}" class="hero__avatar">
+    </div>
+    <h1 class="hero__name">{{ site.author.name }}</h1>
+    <p class="hero__tagline meta">PhD Student in AI @ CentraleSupélec / Paris-Saclay University</p>
+    <ul class="hero__links">
+      {% if site.author.email %}
+        <li><a href="mailto:{{ site.author.email }}" class="link">Email</a></li>
+      {% endif %}
+      {% if site.author.googlescholar %}
+        <li><a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer" class="link">Google Scholar</a></li>
+      {% endif %}
+      {% if site.author.github %}
+        <li><a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer" class="link">GitHub</a></li>
+      {% endif %}
+      {% if site.author.linkedin %}
+        <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener noreferrer" class="link">LinkedIn</a></li>
+      {% endif %}
+      <li><a href="{{ base_path }}/cv/" class="link">CV</a></li>
+    </ul>
+  </header>
+
+  <div class="hero__bio">
+    {{ content }}
+  </div>
+</section>
+
+<hr class="rule">
+
+<section id="publications" class="section">
+  <h2 class="section__title">Publications</h2>
+  {% include publications-list.html %}
+</section>
+
+<hr class="rule">
+
+<section id="education" class="section">
+  <h2 class="section__title">Education</h2>
+  <ul class="timeline-list">
+    <li class="timeline-row">
+      <span class="timeline-row__date meta">2019 – 2020</span>
+      <p class="timeline-row__body">Master's degree in Mathematics (Part III), University of Cambridge</p>
+    </li>
+    <li class="timeline-row">
+      <span class="timeline-row__date meta">2016 – 2019</span>
+      <p class="timeline-row__body">MSc in Applied Mathematics, CentraleSupélec (Centrale Paris) – Paris-Saclay University</p>
+    </li>
+    <li class="timeline-row">
+      <span class="timeline-row__date meta">2014 – 2016</span>
+      <p class="timeline-row__body">CPGE MPSI–MP*, Lycée Louis-le-Grand</p>
+    </li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<section id="teaching" class="section">
+  <h2 class="section__title">Teaching</h2>
+  <ul class="timeline-list">
+    <li class="timeline-row">
+      <span class="timeline-row__date meta">2026 – 2027</span>
+      <p class="timeline-row__body">Reinforcement Learning, CentraleSupélec</p>
+    </li>
+    <li class="timeline-row">
+      <span class="timeline-row__date meta">2026 – 2027</span>
+      <p class="timeline-row__body">Advanced NLP, CentraleSupélec</p>
+    </li>
+  </ul>
+</section>
+
+<hr class="rule">
+
+<section id="writing" class="section">
+  <h2 class="section__title">Writing</h2>
+  <ul class="writing-list">
+    {% for post in site.posts limit:4 %}
+      {% include archive-single.html %}
+    {% endfor %}
+  </ul>
+  <p class="section__more"><a href="{{ base_path }}/year-archive/" class="link">All writing</a></p>
+</section>
+
+<hr class="rule">
+
+<section id="contact" class="section">
+  <h2 class="section__title">Contact</h2>
+  <p>
+    I am always open to discussing research collaborations and opportunities. Write to me at <a href="mailto:{{ site.author.email }}" class="link">{{ site.author.email }}</a>. I am based in Paris, France.
+  </p>
+</section>

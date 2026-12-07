@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Reda Arab"
 title_separator          : "-"
 name                     : &name "Reda Arab"
-description              : &description "Master's degree in Mathematics (Part III), University of Cambridge"
+description              : &description "PhD Student in AI at CentraleSupélec / Paris-Saclay University"
 url                      : https://reda-arab.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "reda-arab/reda-arab.github.io"
@@ -82,12 +82,12 @@ analytics:
 author:
   name             : "Reda Arab"
   avatar           : "profile.png"
-  bio              : "University of Cambridge | CentraleSupélec"
+  bio              : "PhD Student in AI · CentraleSupélec / Paris-Saclay University"
   location         : "Paris, FR"
   employer         :
   pubmed           : 
   googlescholar    : 
-  email            : "redaarab@hotmail.fr"
+  email            : "reda.arab@centralesupelec.fr"
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
@@ -143,6 +143,7 @@ exclude:
   - gulpfile.js
   - log
   - node_modules
+  - old_blog_posts
   - package.json
   - tmp
   - vendor

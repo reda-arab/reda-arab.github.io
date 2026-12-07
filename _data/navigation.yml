@@ -1,14 +1,19 @@
-# main links links
+# Main navigation links
 main:
-  - title: "Blog Posts"
-    url: /year-archive/
-    
-  - title: "Teaching"
-    url: /teaching/    
-    
+  - title: "About"
+    url: /#about
+
   - title: "Publications"
-    url: /publications/
-     
+    url: /#publications
+
+  - title: "Teaching"
+    url: /#teaching
+
+  - title: "Writing"
+    url: /year-archive/
+
   - title: "CV"
     url: /cv/
-    
+
+  - title: "Contact"
+    url: /#contact
