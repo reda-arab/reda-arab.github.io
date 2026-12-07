@@ -120,7 +120,7 @@ redirect_from:
       <img src="/images/logos/centralesupelec.svg" alt="CentraleSupélec">
     </span>
     <div class="cv-item__body">
-      <p class="cv-item__title"><strong>Reinforcement Learning</strong> — CentraleSupélec</p>
+      <p class="cv-item__title"><strong>Reinforcement Learning (TA)</strong> — CentraleSupélec</p>
       <p class="cv-item__meta meta">2026 – 2027</p>
     </div>
   </li>
@@ -129,7 +129,7 @@ redirect_from:
       <img src="/images/logos/centralesupelec.svg" alt="CentraleSupélec">
     </span>
     <div class="cv-item__body">
-      <p class="cv-item__title"><strong>Advanced NLP</strong> — CentraleSupélec</p>
+      <p class="cv-item__title"><strong>Advanced NLP (TA)</strong> — CentraleSupélec</p>
       <p class="cv-item__meta meta">2026 – 2027</p>
     </div>
   </li>
