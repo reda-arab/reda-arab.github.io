@@ -824,10 +824,12 @@ hr,
   margin-bottom: 0.15rem;
 }
 
-.MathJax_Display {
+.MathJax_Display,
+mjx-container[display="true"] {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.25rem 0;
+  max-width: 100%;
 }
 
 .prose table {

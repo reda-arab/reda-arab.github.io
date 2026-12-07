@@ -118,7 +118,7 @@ $$
 Recall that for a plane $$P$$, the orthogonal projection $$\Pi_P(x)$$ is the unique point in $$P$$ closest to $$x$$:
 
 $$
-\Pi_P(x) = \operatorname*{arg\,min}_{y \in P} \Vert y - x\Vert_2^2.
+\Pi_P(x) = \underset{y \in P}{\arg\min} \Vert y - x\Vert_2^2.
 $$
 
 Let $$(v_1, v_2)$$ be an orthonormal basis of $$P$$. Every $$y \in P$$ can be written as $$y = \lambda_1 v_1 + \lambda_2 v_2$$, so
@@ -185,7 +185,7 @@ $$
 Note that the projected points remain centered, since $$\sum_{i=1}^n x_i^T v = \big(\sum_{i=1}^n x_i^T\big) v = 0$$. Their total variance (up to $$1/n$$) is therefore $$\sum_{i=1}^{n} (x_i^T v)^2 = \Vert X v\Vert_2^2$$, and our optimization problem in $$\mathbb{R}^p$$ is:
 
 $$
-u = \operatorname*{arg\,max}_{v \in \mathbb{R}^p,\; \Vert v\Vert_2 = 1} \Vert X v\Vert_2^2.
+u = \underset{v \in \mathbb{R}^p,\; \Vert v\Vert_2 = 1}{\arg\max} \Vert X v\Vert_2^2.
 $$
 
 Using the SVD $$X = U D V^T$$, we write:
@@ -238,7 +238,7 @@ $$
 The $$k$$-dimensional PCA problem can therefore be stated compactly as:
 
 $$
-\operatorname*{arg\,max}_{v_1, \dots, v_k \in \mathbb{R}^p} \sum_{l=1}^{k} \Vert X v_l\Vert_2^2 \qquad \text{subject to} \quad v_i^T v_j = \delta_{i, j}.
+\underset{v_1, \dots, v_k \in \mathbb{R}^p}{\arg\max} \sum_{l=1}^{k} \Vert X v_l\Vert_2^2 \qquad \text{subject to} \quad v_i^T v_j = \delta_{i, j}.
 $$
 
 ---
@@ -273,6 +273,7 @@ $$
 
 - **Centered:** the projected features retain mean zero.
 - **Decorrelated:** for any $$i \neq j$$, the inner product between two distinct principal components vanishes:
+
   $$
   (X V_i)^T (X V_j) = V_i^T (X^T X) V_j = V_i^T (V \Lambda V^T) V_j = 0.
   $$

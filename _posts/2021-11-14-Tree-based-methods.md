@@ -159,9 +159,11 @@ Given an original training set $$D$$ of size $$n$$:
 2. Fit a deep (typically unpruned) decision tree on each bootstrap sample $$D_b$$, obtaining prediction function $$\hat{f}^{*b}(x)$$ for $$b = 1, \dots, B$$.
 3. Combine the individual predictions:
    - For **regression**, average the predictions across all $$B$$ trees:
+
      $$
      \hat{f}_{\text{bag}}(x) = \frac{1}{B} \sum_{b=1}^{B} \hat{f}^{*b}(x).
      $$
+
    - For **classification**, take the **majority vote** across the $$B$$ trees.
 
 Each individual unpruned tree has high variance and low bias; averaging across $$B$$ trees substantially reduces variance without increasing bias.
@@ -222,7 +224,7 @@ $$
 At iteration $$t$$, given a small step size $$\alpha > 0$$, we seek the base learner $$h \in \mathbb{H}$$ that best reduces the loss when added to the current ensemble $$H_t$$:
 
 $$
-h_{t+1} = \operatorname*{arg\,min}_{h \in \mathbb{H}} \, \ell(H_t + \alpha h),
+h_{t+1} = \underset{h \in \mathbb{H}}{\arg\min} \, \ell(H_t + \alpha h),
 $$
 
 and then update $$H_{t+1} := H_t + \alpha h_{t+1}$$.
@@ -236,9 +238,9 @@ $$
 Minimizing this linear approximation over $$h \in \mathbb{H}$$ simplifies to:
 
 $$
-\operatorname*{arg\,min}_{h \in \mathbb{H}} \, \ell(H_t + \alpha h)
-\approx \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} \frac{\partial \ell}{\partial H(x_i)} \, \alpha h(x_i)
-= \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} r_i \, h(x_i),
+\underset{h \in \mathbb{H}}{\arg\min} \, \ell(H_t + \alpha h)
+\approx \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} \frac{\partial \ell}{\partial H(x_i)} \, \alpha h(x_i)
+= \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} r_i \, h(x_i),
 $$
 
 where $$r_i := \frac{\partial \ell}{\partial H(x_i)}\big\vert_{H = H_t}$$ is the functional gradient evaluated at $$x_i$$.
@@ -248,7 +250,7 @@ where $$r_i := \frac{\partial \ell}{\partial H(x_i)}\big\vert_{H = H_t}$$ is the
 <p><strong>Example (Squared loss):</strong> For \(\ell(H) = \frac{1}{2} \sum_{i=1}^{n} (H(x_i) - y_i)^2\), we have \(r_i = H(x_i) - y_i\). Making \(\sum_{i=1}^n r_i h(x_i)\) negative means choosing \(h\) to move \(H(x_i)\) closer to \(y_i\).</p>
 </div>
 
-Assuming we have a weak-learning oracle $$\mathbb{A}$$ that solves $$\mathbb{A}\big(\{(x_1, r_1), \dots, (x_n, r_n)\}\big) = \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} r_i h(x_i)$$, we obtain the generic boosting algorithm (**AnyBoost**):
+Assuming we have a weak-learning oracle $$\mathbb{A}$$ that solves $$\mathbb{A}\big(\{(x_1, r_1), \dots, (x_n, r_n)\}\big) = \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} r_i h(x_i)$$, we obtain the generic boosting algorithm (**AnyBoost**):
 
 <div class="algorithm">
 <div class="algorithm__title">Algorithm 1: Generic Boosting (AnyBoost)</div>
@@ -258,7 +260,7 @@ Assuming we have a weak-learning oracle $$\mathbb{A}$$ that solves $$\mathbb{A}\
 <p><strong>for</strong> \(t = 0, \dots, T - 1\) <strong>do</strong></p>
 <div class="algorithm__block">
 <p>\(\forall i \in \{1, \dots, n\}: \quad r_i \leftarrow \dfrac{\partial \ell\big((H_t(x_1), y_1), \dots, (H_t(x_n), y_n)\big)}{\partial H(x_i)}\)</p>
-<p>\(h_{t+1} \leftarrow \mathbb{A}\big(\{(x_1, r_1), \dots, (x_n, r_n)\}\big) = \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} r_i h(x_i)\)</p>
+<p>\(h_{t+1} \leftarrow \mathbb{A}\big(\{(x_1, r_1), \dots, (x_n, r_n)\}\big) = \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} r_i h(x_i)\)</p>
 <p><strong>if</strong> \(\sum_{i=1}^{n} r_i h_{t+1}(x_i) \lt 0\) <strong>then</strong></p>
 <div class="algorithm__block">
 <p>\(H_{t+1} \leftarrow H_t + \alpha_{t+1} h_{t+1}\)</p>
@@ -285,10 +287,10 @@ Define the negative gradients (pseudo-residuals) $$t_i := -r_i = -\frac{\partial
 
 $$
 \begin{aligned}
-\operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} r_i h(x_i)
-&= \operatorname*{arg\,min}_{h \in \mathbb{H}} \left\{ -2 \sum_{i=1}^{n} t_i h(x_i) \right\} \\
-&= \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} \left( t_i^2 - 2 t_i h(x_i) + h(x_i)^2 \right) \\
-&= \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} \big(h(x_i) - t_i\big)^2.
+\underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} r_i h(x_i)
+&= \underset{h \in \mathbb{H}}{\arg\min} \left\{ -2 \sum_{i=1}^{n} t_i h(x_i) \right\} \\
+&= \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} \left( t_i^2 - 2 t_i h(x_i) + h(x_i)^2 \right) \\
+&= \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} \big(h(x_i) - t_i\big)^2.
 \end{aligned}
 $$
 
@@ -302,7 +304,7 @@ In the special case of squared loss $$\ell(H) = \frac{1}{2}\sum_{i=1}^n (H(x_i) 
 <p><strong>for</strong> \(t = 1, \dots, T\) <strong>do</strong></p>
 <div class="algorithm__block">
 <p>\(\forall i \in \{1, \dots, n\}: \quad t_i \leftarrow y_i - H(x_i)\)</p>
-<p>\(h \leftarrow \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} \big(h(x_i) - t_i\big)^2\)</p>
+<p>\(h \leftarrow \underset{h \in \mathbb{H}}{\arg\min} \sum_{i=1}^{n} \big(h(x_i) - t_i\big)^2\)</p>
 <p>\(H \leftarrow H + \alpha h\)</p>
 </div>
 <p><strong>end for</strong></p>
@@ -314,7 +316,8 @@ In the special case of squared loss $$\ell(H) = \frac{1}{2}\sum_{i=1}^n (H(x_i) 
 
 AdaBoost recovers another classic boosting algorithm from the exact same functional-gradient view by choosing the **exponential loss** for binary classification.
 
-- **Setting:** binary labels $$y_i \in \{-1, +1\}$$; binary weak classifiers $$h(x_i) \in \{-1, +1\}$$; step size $$\alpha$$ chosen via exact line search after finding $$h$$; loss function:
+- **Setting:** binary labels $$y_i \in \{-1, +1\}$$; binary weak classifiers $$h(x_i) \in \{-1, +1\}$$; step size $$\alpha$$ chosen via exact line search after finding $$h$$; exponential loss:
+
   $$
   \ell(H) = \sum_{i=1}^{n} e^{-y_i H(x_i)}.
   $$
@@ -333,9 +336,9 @@ Minimizing $$\sum_{i=1}^{n} r_i h(x_i)$$ is equivalent to minimizing $$-\sum_{i=
 
 $$
 \begin{aligned}
-\operatorname*{arg\,min}_{h \in \mathbb{H}} \left\{ -\sum_{i=1}^{n} w_i y_i h(x_i) \right\}
-&= \operatorname*{arg\,min}_{h \in \mathbb{H}} \left\{ \sum_{i:\, h(x_i) \neq y_i} w_i - \sum_{i:\, h(x_i) = y_i} w_i \right\} \\
-&= \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i:\, h(x_i) \neq y_i} w_i,
+\underset{h \in \mathbb{H}}{\arg\min} \left\{ -\sum_{i=1}^{n} w_i y_i h(x_i) \right\}
+&= \underset{h \in \mathbb{H}}{\arg\min} \left\{ \sum_{i:\, h(x_i) \neq y_i} w_i - \sum_{i:\, h(x_i) = y_i} w_i \right\} \\
+&= \underset{h \in \mathbb{H}}{\arg\min} \sum_{i:\, h(x_i) \neq y_i} w_i,
 \end{aligned}
 $$
 
@@ -352,7 +355,7 @@ From the Taylor descent condition, the inner product is strictly negative whenev
 With $$h$$ fixed, AdaBoost finds $$\alpha$$ by exact line search:
 
 $$
-\alpha = \operatorname*{arg\,min}_{\alpha} \, \ell(H_t + \alpha h).
+\alpha = \underset{\alpha}{\arg\min} \, \ell(H_t + \alpha h).
 $$
 
 Differentiating $$\ell(H_t + \alpha h) = Z \left[ (1 - \epsilon) e^{-\alpha} + \epsilon e^{\alpha} \right]$$ with respect to $$\alpha$$ and setting the derivative to zero yields the closed-form solution:
@@ -370,7 +373,7 @@ Updating $$H_{t+1} = H_t + \alpha h$$ and re-normalizing the exponential weights
 <p>\(H_0 \leftarrow 0\), &nbsp; \(\forall i: w_i \leftarrow \dfrac{1}{n}\)</p>
 <p><strong>for</strong> \(t = 0, \dots, T - 1\) <strong>do</strong></p>
 <div class="algorithm__block">
-<p>\(h \leftarrow \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i:\, h(x_i) \neq y_i} w_i \quad \big[\text{via } \mathbb{A}\big(\{(w_i, x_i, y_i)\}_{i=1}^n\big)\big]\)</p>
+<p>\(h \leftarrow \underset{h \in \mathbb{H}}{\arg\min} \sum_{i:\, h(x_i) \neq y_i} w_i \quad \big[\text{via } \mathbb{A}\big(\{(w_i, x_i, y_i)\}_{i=1}^n\big)\big]\)</p>
 <p>\(\epsilon \leftarrow \sum_{i:\, h(x_i) \neq y_i} w_i\)</p>
 <p><strong>if</strong> \(\epsilon \lt \dfrac{1}{2}\) <strong>then</strong></p>
 <div class="algorithm__block">

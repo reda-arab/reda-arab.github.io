@@ -106,7 +106,7 @@ From the single-vector calculation above, decomposing $$U = P_{V_i}(U) + \vareps
 Now let $$\Pi_{\mathcal{V}}(U)$$ denote the orthogonal projection of $$U$$ onto the entire subspace $$\mathcal{V}$$, and write $$U = \Pi_{\mathcal{V}}(U) + \varepsilon$$. By the best-approximation property of orthogonal projection,
 
 $$
-\Pi_{\mathcal{V}}(U) = \operatorname*{arg\,min}_{v \in \mathcal{V}} \Vert U - v\Vert_2^2,
+\Pi_{\mathcal{V}}(U) = \underset{v \in \mathcal{V}}{\arg\min} \Vert U - v\Vert_2^2,
 $$
 
 so $$\Vert U - \Pi_{\mathcal{V}}(U)\Vert_2^2 \le \Vert U - v\Vert_2^2$$ for every $$v \in \mathcal{V}$$. In particular, since $$P_{V_i}(U) \in \mathcal{V}$$:
@@ -150,7 +150,7 @@ $$
 Provided $$p \le n$$ and $$X$$ has full column rank, the **Ordinary Least Squares (OLS)** estimator is
 
 $$
-\hat{\beta}^{\mathrm{OLS}} := \operatorname*{arg\,min}_{\beta \in \mathbb{R}^p} \Vert Y - X\beta\Vert_2^2 = (X^T X)^{-1} X^T Y.
+\hat{\beta}^{\mathrm{OLS}} := \underset{\beta \in \mathbb{R}^p}{\arg\min} \Vert Y - X\beta\Vert_2^2 = (X^T X)^{-1} X^T Y.
 $$
 
 Under fixed design with $$\mathbb{E}[\varepsilon] = 0$$ and $$\operatorname{Var}(\varepsilon) = \sigma^2 I$$:
