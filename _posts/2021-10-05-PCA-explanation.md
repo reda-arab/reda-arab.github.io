@@ -99,10 +99,10 @@ Here:
 Let $$p_u(x)$$ be the signed length of the orthogonal projection of $$x$$ onto the line spanned by $$u$$. From basic trigonometry,
 
 $$
-\cos(\alpha) = \frac{p_u(x)}{\|x\|_2} \implies \langle x, u \rangle = \|x\|_2 \|u\|_2 \cos(\alpha) = \|u\|_2 \, p_u(x).
+\cos(\alpha) = \frac{p_u(x)}{\Vert x\Vert_2} \implies \langle x, u \rangle = \Vert x\Vert_2 \Vert u\Vert_2 \cos(\alpha) = \Vert u\Vert_2 \, p_u(x).
 $$
 
-Whenever $$u$$ is a **unit vector** ($$\|u\|_2 = 1$$), the projection coordinate is simply the inner product:
+Whenever $$u$$ is a **unit vector** ($$\Vert u\Vert_2 = 1$$), the projection coordinate is simply the inner product:
 
 $$
 p_u(x) = \langle x, u \rangle = x^T u.
@@ -118,15 +118,15 @@ $$
 Recall that for a plane $$P$$, the orthogonal projection $$\Pi_P(x)$$ is the unique point in $$P$$ closest to $$x$$:
 
 $$
-\Pi_P(x) = \operatorname*{arg\,min}_{y \in P} \|y - x\|_2^2.
+\Pi_P(x) = \operatorname*{arg\,min}_{y \in P} \Vert y - x\Vert_2^2.
 $$
 
 Let $$(v_1, v_2)$$ be an orthonormal basis of $$P$$. Every $$y \in P$$ can be written as $$y = \lambda_1 v_1 + \lambda_2 v_2$$, so
 
 $$
 \begin{aligned}
-\|y - x\|_2^2 &= \|x\|_2^2 - 2\langle x, y \rangle + \|y\|_2^2 \\
-&= \|x\|_2^2 - 2\lambda_1 \langle x, v_1 \rangle - 2\lambda_2 \langle x, v_2 \rangle + \lambda_1^2 + \lambda_2^2.
+\Vert y - x\Vert_2^2 &= \Vert x\Vert_2^2 - 2\langle x, y \rangle + \Vert y\Vert_2^2 \\
+&= \Vert x\Vert_2^2 - 2\lambda_1 \langle x, v_1 \rangle - 2\lambda_2 \langle x, v_2 \rangle + \lambda_1^2 + \lambda_2^2.
 \end{aligned}
 $$
 
@@ -154,10 +154,10 @@ $$
 Because the data points are centered ($$\bar{x} = 0$$), the **total sample variance** is
 
 $$
-\frac{1}{n} \sum_{i=1}^{n} \|x_i - \bar{x}\|_2^2 = \frac{1}{n} \sum_{i=1}^{n} \|x_i\|_2^2 = \frac{1}{n} \sum_{j=1}^{p} \|X_j\|_2^2.
+\frac{1}{n} \sum_{i=1}^{n} \Vert x_i - \bar{x}\Vert_2^2 = \frac{1}{n} \sum_{i=1}^{n} \Vert x_i\Vert_2^2 = \frac{1}{n} \sum_{j=1}^{p} \Vert X_j\Vert_2^2.
 $$
 
-The factor $$\frac{1}{n}$$ does not affect optimization, so maximizing total variance means finding a $$k$$-dimensional subspace whose projected points $$y_1, \dots, y_n \in \mathbb{R}^k$$ maximize $$\sum_{i=1}^{n} \|y_i\|_2^2$$.
+The factor $$\frac{1}{n}$$ does not affect optimization, so maximizing total variance means finding a $$k$$-dimensional subspace whose projected points $$y_1, \dots, y_n \in \mathbb{R}^k$$ maximize $$\sum_{i=1}^{n} \Vert y_i\Vert_2^2$$.
 
 To build intuition, consider compressing 2D data into a single 1D direction. Choosing a direction aligned with the data's spread preserves most of the variance, whereas choosing an orthogonal direction collapses the points together:
 
@@ -176,28 +176,28 @@ To build intuition, consider compressing 2D data into a single 1D direction. Cho
 </figure>
 </div>
 
-Restricting to unit vectors $$\|v\|_2 = 1$$, the vector of projected coordinates is
+Restricting to unit vectors $$\Vert v\Vert_2 = 1$$, the vector of projected coordinates is
 
 $$
 X v = \begin{pmatrix} x_1^T v \\ x_2^T v \\ \vdots \\ x_n^T v \end{pmatrix}.
 $$
 
-Note that the projected points remain centered, since $$\sum_{i=1}^n x_i^T v = \big(\sum_{i=1}^n x_i^T\big) v = 0$$. Their total variance (up to $$1/n$$) is therefore $$\sum_{i=1}^{n} (x_i^T v)^2 = \|X v\|_2^2$$, and our optimization problem in $$\mathbb{R}^p$$ is:
+Note that the projected points remain centered, since $$\sum_{i=1}^n x_i^T v = \big(\sum_{i=1}^n x_i^T\big) v = 0$$. Their total variance (up to $$1/n$$) is therefore $$\sum_{i=1}^{n} (x_i^T v)^2 = \Vert X v\Vert_2^2$$, and our optimization problem in $$\mathbb{R}^p$$ is:
 
 $$
-u = \operatorname*{arg\,max}_{v \in \mathbb{R}^p,\; \|v\|_2 = 1} \|X v\|_2^2.
+u = \operatorname*{arg\,max}_{v \in \mathbb{R}^p,\; \Vert v\Vert_2 = 1} \Vert X v\Vert_2^2.
 $$
 
 Using the SVD $$X = U D V^T$$, we write:
 
 $$
-\|X v\|_2^2 = v^T X^T X v = v^T V D^T D V^T v.
+\Vert X v\Vert_2^2 = v^T X^T X v = v^T V D^T D V^T v.
 $$
 
-Setting $$a := V^T v$$, orthogonality of $$V$$ guarantees $$\|a\|_2 = \|V^T v\|_2 = \|v\|_2 = 1$$, and therefore:
+Setting $$a := V^T v$$, orthogonality of $$V$$ guarantees $$\Vert a\Vert_2 = \Vert V^T v\Vert_2 = \Vert v\Vert_2 = 1$$, and therefore:
 
 $$
-\|X v\|_2^2 = a^T D^T D a = \sum_{i=1}^{m} a_i^2 D_{ii}^2 \le D_{11}^2 \sum_{i=1}^{m} a_i^2 = D_{11}^2.
+\Vert X v\Vert_2^2 = a^T D^T D a = \sum_{i=1}^{m} a_i^2 D_{ii}^2 \le D_{11}^2 \sum_{i=1}^{m} a_i^2 = D_{11}^2.
 $$
 
 Equality is attained at $$a = (1, 0, \dots, 0)^T$$, which corresponds to
@@ -206,7 +206,7 @@ $$
 u = V a = V_1,
 $$
 
-the **first eigenvector of $$X^T X$$** (associated with the largest eigenvalue $$D_{11}^2$$), achieving maximum variance $$\|X V_1\|_2^2 = \|D_{11} U_1\|_2^2 = D_{11}^2$$.
+the **first eigenvector of $$X^T X$$** (associated with the largest eigenvalue $$D_{11}^2$$), achieving maximum variance $$\Vert X V_1\Vert_2^2 = \Vert D_{11} U_1\Vert_2^2 = D_{11}^2$$.
 
 ### Remark: PCA vs. Linear Regression
 
@@ -224,7 +224,7 @@ Although both methods fit a line through a cloud of points, **PCA and linear reg
 Now suppose we project onto a $$k$$-dimensional subspace $$E_k$$ with orthonormal basis $$(v_1, \dots, v_k)$$. For each point $$x_i$$, its projection is $$\Pi_{E_k}(x_i) = \sum_{l=1}^{k} (x_i^T v_l) v_l$$, and by orthonormality:
 
 $$
-\sum_{i=1}^{n} \|\Pi_{E_k}(x_i)\|_2^2 = \sum_{i=1}^{n} \sum_{l=1}^{k} (x_i^T v_l)^2 = \sum_{l=1}^{k} \|X v_l\|_2^2.
+\sum_{i=1}^{n} \Vert \Pi_{E_k}(x_i)\Vert_2^2 = \sum_{i=1}^{n} \sum_{l=1}^{k} (x_i^T v_l)^2 = \sum_{l=1}^{k} \Vert X v_l\Vert_2^2.
 $$
 
 In the new basis, the matrix of projected coordinates is
@@ -238,7 +238,7 @@ $$
 The $$k$$-dimensional PCA problem can therefore be stated compactly as:
 
 $$
-\operatorname*{arg\,max}_{v_1, \dots, v_k \in \mathbb{R}^p} \sum_{l=1}^{k} \|X v_l\|_2^2 \qquad \text{subject to} \quad v_i^T v_j = \delta_{i, j}.
+\operatorname*{arg\,max}_{v_1, \dots, v_k \in \mathbb{R}^p} \sum_{l=1}^{k} \Vert X v_l\Vert_2^2 \qquad \text{subject to} \quad v_i^T v_j = \delta_{i, j}.
 $$
 
 ---
@@ -250,7 +250,7 @@ $$
 Because the objective is a sum over orthonormal directions, we can solve it **direction by direction**:
 
 1. Start with $$v^{(1)} = V_1$$, the first principal direction from Section 3.
-2. For each $$j = 2, \dots, k$$, find $$v^{(j)}$$ maximizing $$\|X v\|_2$$ subject to $$\|v\|_2 = 1$$ and $$(v^{(l)})^T v = 0$$ for all $$l < j$$.
+2. For each $$j = 2, \dots, k$$, find $$v^{(j)}$$ maximizing $$\Vert X v\Vert_2$$ subject to $$\Vert v\Vert_2 = 1$$ and $$(v^{(l)})^T v = 0$$ for all $$l < j$$.
 
 Using the same change of variables $$a = V^T v$$ (where orthogonality to $$V_1, \dots, V_{j-1}$$ forces $$a_1 = \dots = a_{j-1} = 0$$), the maximum at step $$j$$ is achieved by $$v^{(j)} = V_j$$.
 
@@ -263,10 +263,10 @@ $$
 
 ### Choosing the Number of Components $$k$$
 
-The total variance retained by the top $$k$$ principal components is $$\sum_{l=1}^{k} \|D_{ll} U_l\|_2^2 = \sum_{l=1}^{k} D_{ll}^2$$, out of an initial total variance of $$\sum_{l=1}^{m} D_{ll}^2$$. A standard rule is to choose the smallest $$k$$ explaining at least a target fraction $$a$$ (e.g., $$a = 0.80, 0.90,$$ or $$0.95$$) of the total variance:
+The total variance retained by the top $$k$$ principal components is $$\sum_{l=1}^{k} \Vert D_{ll} U_l\Vert_2^2 = \sum_{l=1}^{k} D_{ll}^2$$, out of an initial total variance of $$\sum_{l=1}^{m} D_{ll}^2$$. A standard rule is to choose the smallest $$k$$ explaining at least a target fraction $$a$$ (e.g., $$a = 0.80, 0.90,$$ or $$0.95$$) of the total variance:
 
 $$
-k = \min \left\{ k' \;\middle|\; \frac{\sum_{l=1}^{k'} D_{ll}^2}{\sum_{l=1}^{m} D_{ll}^2} \ge a \right\}.
+k = \min \left\{ k' \;\middle\vert\; \frac{\sum_{l=1}^{k'} D_{ll}^2}{\sum_{l=1}^{m} D_{ll}^2} \ge a \right\}.
 $$
 
 ### Key Properties of the Transformed Features

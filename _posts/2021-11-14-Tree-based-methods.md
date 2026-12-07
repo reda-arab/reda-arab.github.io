@@ -94,10 +94,10 @@ A naive stopping rule is to split a node only when the decrease in RSS exceeds s
 A much better approach is **pruning**: first grow a very large tree $$T_0$$, and then prune it back to obtain an optimal subtree. This is accomplished via **cost-complexity pruning** (also called **weakest link pruning**). For each nonnegative tuning parameter $$\alpha \ge 0$$, we find the subtree $$T \subset T_0$$ that minimizes the penalized objective:
 
 $$
-\sum_{m=1}^{|T|} \sum_{i:\, x_i \in R_m} \left(y_i - \hat{y}_{R_m}\right)^2 + \alpha |T|,
+\sum_{m=1}^{\lvert T \rvert} \sum_{i:\, x_i \in R_m} \left(y_i - \hat{y}_{R_m}\right)^2 + \alpha \lvert T \rvert,
 $$
 
-where $$|T|$$ denotes the number of terminal nodes of $$T$$ (measuring tree complexity). As $$\alpha$$ increases from $$0$$, branches are pruned in a nested sequence, trading off training fit against tree size. The optimal value of $$\alpha$$ is selected via **cross-validation**.
+where $$\lvert T \rvert$$ denotes the number of terminal nodes of $$T$$ (measuring tree complexity). As $$\alpha$$ increases from $$0$$, branches are pruned in a nested sequence, trading off training fit against tree size. The optimal value of $$\alpha$$ is selected via **cross-validation**.
 
 <figure>
 <img src="/images/tree-based-methods/links_tree_space.png" alt="A regression tree alongside the corresponding rectangular partition of the 2D feature space">
@@ -241,7 +241,7 @@ $$
 = \operatorname*{arg\,min}_{h \in \mathbb{H}} \sum_{i=1}^{n} r_i \, h(x_i),
 $$
 
-where $$r_i := \frac{\partial \ell}{\partial H(x_i)}\big|_{H = H_t}$$ is the functional gradient evaluated at $$x_i$$.
+where $$r_i := \frac{\partial \ell}{\partial H(x_i)}\big\vert_{H = H_t}$$ is the functional gradient evaluated at $$x_i$$.
 
 <div class="callout">
 <p><strong>Remark (Descent condition):</strong> We make progress—meaning the loss decreases—as long as the inner product \(\sum_{i=1}^{n} r_i h(x_i) \lt 0\).</p>
