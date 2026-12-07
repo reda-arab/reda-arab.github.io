@@ -1,21 +1,248 @@
 ---
-title: 'Correlated features when doing Linear Regression : a geometrical approach'
+title: "Correlated Features in Linear Regression: A Geometrical Approach"
 date: 2022-03-04
 permalink: /posts/2022/03/correlated_features_lr/
-excerpt: Correlated features in Linear Regression <br/><img src='/images/corr.jpeg' style="width:220px;height:156px;">
+excerpt: "A geometrical explanation of multicollinearity in Ordinary Least Squares, showing via orthogonal projections why highly correlated features inflate the variance of coefficient estimates."
 tags:
   - Linear Regression
   - OLS
   - Orthogonal Projection
-  - Coefficient estimates
-  - Variance of an estimator
+  - Coefficient Estimates
+  - Variance of an Estimator
 ---
 
-Goal of the document
-======
-This [document](https://reda-arab.github.io/files/Correlated features - Linear Regression.pdf) aims to give a geometrical approach of what is happening when two features are correlated when applying linear regression/OLS.
-Indeed, we are investigating another way (formula) to compute the coefficient estimates which give us a new insight : we see directly that two highly correlated features improve the variance of the coefficient estimates associated.
+<figure class="figure--hero">
+<img src="/images/corr.jpeg" alt="Illustration of correlated features in linear regression">
+</figure>
 
+This post develops a **geometrical view** of what happens when predictors are highly correlated in **Ordinary Least Squares (OLS)** linear regression. By deriving an alternative projection-based formula for each individual coefficient estimate $$\hat{\beta}_j$$, we see directly why multicollinearity inflates the variance of the associated coefficient estimates. A printable [PDF version](/files/Correlated%20features%20-%20Linear%20Regression.pdf) of these notes is also available.
 
-Here is another [way](https://towardsdatascience.com/why-exclude-highly-correlated-features-when-building-regression-model-34d77a90ea8e) of seeing it, taking into account eigenvalues and SVD.
+<div class="toc-box">
+<div class="toc-box__title">Contents</div>
+<ol>
+<li><a href="#empirical-correlation-and-geometry">Empirical Correlation and Geometry</a></li>
+<li><a href="#recap-ordinary-least-squares">Recap: Ordinary Least Squares</a></li>
+<li><a href="#orthogonal-projection-formula">An Alternative Formula for OLS Coefficient Estimates</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+</ol>
+</div>
 
+## Empirical Correlation and Geometry {#empirical-correlation-and-geometry}
+
+### Link Between Inner Product and Correlation
+
+Suppose we have two centered vectors $$U, V \in \mathbb{R}^n$$ ($$n \ge 1$$):
+
+$$
+U = \begin{pmatrix} u_1 \\ u_2 \\ \vdots \\ u_n \end{pmatrix}, \qquad
+V = \begin{pmatrix} v_1 \\ v_2 \\ \vdots \\ v_n \end{pmatrix},
+$$
+
+such that their sample means vanish:
+
+$$
+\bar{U} = \frac{1}{n} \sum_{i=1}^{n} u_i = 0, \qquad \bar{V} = \frac{1}{n} \sum_{i=1}^{n} v_i = 0.
+$$
+
+The **empirical covariance** (up to the $$1/n$$ scaling factor) and **empirical correlation** $$r$$ are given by:
+
+$$
+\operatorname{cov}(U, V) = \frac{1}{n} \sum_{i=1}^{n} u_i v_i, \qquad
+r = \operatorname{corr}(U, V) = \frac{\sum_{i=1}^{n} u_i v_i}{\sqrt{\sum_{i=1}^{n} u_i^2 \cdot \sum_{i=1}^{n} v_i^2}}.
+$$
+
+In Euclidean inner-product notation, this becomes simply:
+
+$$
+r = \frac{\langle U, V \rangle}{\|U\|_2 \|V\|_2} = \left\langle \frac{U}{\|U\|_2}, \frac{V}{\|V\|_2} \right\rangle.
+$$
+
+Because the inner product of two unit vectors equals the cosine of the angle between them, an empirical correlation $$r$$ close to $$1$$ (or $$-1$$) means geometrically that $$U$$ and $$V$$ are **closely aligned**.
+
+### Projection onto a Single Vector
+
+Let $$P_V(U)$$ denote the **orthogonal projection** of $$U$$ onto the line spanned by $$V$$. Since $$P_V(U)$$ lies along $$V$$, we can write $$P_V(U) = \alpha V$$ for some scalar $$\alpha \in \mathbb{R}$$, and decompose
+
+$$
+U = P_V(U) + \varepsilon, \qquad \text{with } \langle V, \varepsilon \rangle = 0.
+$$
+
+Taking the inner product with $$V$$ eliminates $$\varepsilon$$:
+
+$$
+\langle U, V \rangle = \langle P_V(U), V \rangle = \langle \alpha V, V \rangle = \alpha \|V\|_2^2,
+$$
+
+which gives
+
+$$
+\alpha = \frac{\langle U, V \rangle}{\|V\|_2^2} \qquad \text{and} \qquad P_V(U) = \frac{\langle U, V \rangle}{\|V\|_2^2} \, V.
+$$
+
+Rewriting in terms of the correlation $$r = \frac{\langle U, V \rangle}{\|U\|_2 \|V\|_2}$$, we obtain:
+
+$$
+U = r \, \frac{\|U\|_2}{\|V\|_2} \, V + \varepsilon.
+$$
+
+The squared norm of the orthogonal residual $$\varepsilon = U - P_V(U)$$ simplifies directly to:
+
+$$
+\|\varepsilon\|_2^2 = \left\| U - r \, \frac{\|U\|_2}{\|V\|_2} \, V \right\|_2^2 = (1 - r^2) \|U\|_2^2.
+$$
+
+Thus, when $$|r| \approx 1$$, the orthogonal component $$\varepsilon$$ has norm close to zero, confirming that $$U$$ and $$V$$ are nearly collinear.
+
+### Projection onto a Subspace
+
+Now consider a vector $$U \in \mathbb{R}^n$$ and a subspace $$\mathcal{V} = \operatorname{span}(V_1, \dots, V_k)$$ generated by centered vectors $$V_1, \dots, V_k \in \mathbb{R}^n$$. Suppose there exists at least one index $$i \in \{1, \dots, k\}$$ such that $$U$$ and $$V_i$$ are strongly correlated:
+
+$$
+r_i = \frac{\langle U, V_i \rangle}{\|U\|_2 \|V_i\|_2} \approx \pm 1.
+$$
+
+From the single-vector calculation above, decomposing $$U = P_{V_i}(U) + \varepsilon_i$$ gives $$\|\varepsilon_i\|_2^2 = (1 - r_i^2) \|U\|_2^2$$.
+
+Now let $$\Pi_{\mathcal{V}}(U)$$ denote the orthogonal projection of $$U$$ onto the entire subspace $$\mathcal{V}$$, and write $$U = \Pi_{\mathcal{V}}(U) + \varepsilon$$. By the best-approximation property of orthogonal projection,
+
+$$
+\Pi_{\mathcal{V}}(U) = \operatorname*{arg\,min}_{v \in \mathcal{V}} \|U - v\|_2^2,
+$$
+
+so $$\|U - \Pi_{\mathcal{V}}(U)\|_2^2 \le \|U - v\|_2^2$$ for every $$v \in \mathcal{V}$$. In particular, since $$P_{V_i}(U) \in \mathcal{V}$$:
+
+$$
+\|\varepsilon\|_2^2 = \|U - \Pi_{\mathcal{V}}(U)\|_2^2 \le \|U - P_{V_i}(U)\|_2^2 = \|\varepsilon_i\|_2^2 = (1 - r_i^2) \|U\|_2^2.
+$$
+
+Geometrically, if $$U$$ is closely aligned with even a single generator $$V_i$$, it is closely aligned with the entire subspace $$\mathcal{V}$$, and **its projection $$\varepsilon$$ onto the orthogonal complement $$\mathcal{V}^\perp$$ has a very small norm**.
+
+<div class="figure-row">
+<figure>
+<img src="/images/correlated-features/projection_vect.png" alt="Orthogonal projection of vector U onto vector V">
+<figcaption>Figure 1: Orthogonal projection of <em>U</em> onto a vector <em>V</em>.</figcaption>
+</figure>
+<figure>
+<img src="/images/correlated-features/projection_span.png" alt="Orthogonal projection of vector U onto the span of V_1, ..., V_k">
+<figcaption>Figure 2: Orthogonal projection of <em>U</em> onto span(<em>V</em><sub>1</sub>, …, <em>V</em><sub>k</sub>).</figcaption>
+</figure>
+</div>
+
+---
+
+## Recap: Ordinary Least Squares {#recap-ordinary-least-squares}
+
+### Model and Estimator
+
+Consider observations $$(Y_i, x_i) \in \mathbb{R} \times \mathbb{R}^p$$ for $$i = 1, \dots, n$$ under the linear regression model
+
+$$
+Y = X \beta^0 + \varepsilon,
+$$
+
+where $$Y \in \mathbb{R}^n$$ is the response vector, $$X \in \mathbb{R}^{n \times p}$$ is the design matrix with rows $$x_i^T$$ and columns $$X_1, \dots, X_p$$, $$\beta^0 \in \mathbb{R}^p$$ is the unknown parameter vector, and $$\varepsilon \sim \mathcal{N}(0, \sigma^2 I)$$ is random noise *(not to be confused with the orthogonal residual from Section 1)*:
+
+$$
+Y = \begin{pmatrix} Y_1 \\ Y_2 \\ \vdots \\ Y_n \end{pmatrix}, \qquad
+X = \begin{pmatrix} x_1^T \\ x_2^T \\ \vdots \\ x_n^T \end{pmatrix} = \begin{pmatrix} X_1 & X_2 & \dots & X_p \end{pmatrix}.
+$$
+
+Provided $$p \le n$$ and $$X$$ has full column rank, the **Ordinary Least Squares (OLS)** estimator is
+
+$$
+\hat{\beta}^{\mathrm{OLS}} := \operatorname*{arg\,min}_{\beta \in \mathbb{R}^p} \|Y - X\beta\|_2^2 = (X^T X)^{-1} X^T Y.
+$$
+
+Under fixed design with $$\mathbb{E}[\varepsilon] = 0$$ and $$\operatorname{Var}(\varepsilon) = \sigma^2 I$$:
+
+- **Unbiasedness:** $$\mathbb{E}\big[\hat{\beta}^{\mathrm{OLS}}\big] = \mathbb{E}\big[(X^T X)^{-1} X^T (X\beta^0 + \varepsilon)\big] = \beta^0.$$
+- **Covariance matrix:** $$\operatorname{Var}\big(\hat{\beta}^{\mathrm{OLS}}\big) = (X^T X)^{-1} X^T \operatorname{Var}(\varepsilon) X (X^T X)^{-1} = \sigma^2 (X^T X)^{-1}.$$
+
+### OLS and Orthogonal Projections
+
+The fitted values $$\hat{Y} := X \hat{\beta}^{\mathrm{OLS}} = X (X^T X)^{-1} X^T Y$$ define the **hat matrix**
+
+$$
+P := X (X^T X)^{-1} X^T.
+$$
+
+Because $$P^T = P$$, $$P^2 = P$$, and $$\operatorname{Im}(P) = \operatorname{Im}(X) = \operatorname{span}(X_1, \dots, X_p)$$, $$P$$ is the orthogonal projection onto the column space of $$X$$, and $$(I - P)$$ is the orthogonal projection onto its orthogonal complement $$\operatorname{Im}(X)^\perp$$.
+
+<div class="callout">
+<p><strong>Note on centering:</strong> In practice, feature columns are commonly centered (and scaled) prior to fitting OLS—for instance, to speed up gradient descent. The columns of \(X\) then have mean zero, placing us directly in the geometric setting of Section 1.</p>
+</div>
+
+---
+
+## An Alternative Formula for OLS Coefficient Estimates {#orthogonal-projection-formula}
+
+Let $$X_j$$ denote the $$j$$-th column of $$X$$, and let $$X_{-j} \in \mathbb{R}^{n \times (p - 1)}$$ denote the matrix formed by removing $$X_j$$ from $$X$$. Define $$P_{-j}$$ as the orthogonal projection onto the column space $$\operatorname{Im}(X_{-j})$$ spanned by the remaining $$p - 1$$ predictors.
+
+<div class="callout">
+<p><strong>Proposition:</strong> Let \(X_j^\perp := (I - P_{-j}) X_j\) be the orthogonal projection of \(X_j\) onto \(\operatorname{Im}(X_{-j})^\perp\). Then the \(j\)-th OLS coefficient estimate and its variance satisfy:</p>
+<p style="text-align:center; margin-top:0.5rem;">\(\displaystyle \hat{\beta}_j = \frac{(X_j^\perp)^T Y}{\|X_j^\perp\|_2^2}, \qquad \operatorname{Var}(\hat{\beta}_j) = \frac{\sigma^2}{\|X_j^\perp\|_2^2}.\)</p>
+</div>
+
+### Proof
+
+Decompose $$Y = P Y + (I - P) Y$$. Since $$\operatorname{Im}(X_{-j}) \subset \operatorname{Im}(X)$$, the vector $$X_j^\perp = (I - P_{-j}) X_j$$ lies inside $$\operatorname{Im}(X)$$, and is therefore orthogonal to $$(I - P) Y \in \operatorname{Im}(X)^\perp$$:
+
+$$
+(X_j^\perp)^T (I - P) Y = 0.
+$$
+
+Substituting $$P Y = X (X^T X)^{-1} X^T Y = X \hat{\beta}^{\mathrm{OLS}}$$, we obtain:
+
+$$
+\frac{(X_j^\perp)^T Y}{\|X_j^\perp\|_2^2}
+= \frac{(X_j^\perp)^T P Y}{\|X_j^\perp\|_2^2}
+= \frac{(X_j^\perp)^T X \hat{\beta}^{\mathrm{OLS}}}{\|X_j^\perp\|_2^2}.
+$$
+
+Because $$X_j^\perp$$ is orthogonal to every column of $$X_{-j}$$, the row vector $$(X_j^\perp)^T X$$ has only one nonzero entry—in the $$j$$-th position:
+
+$$
+(X_j^\perp)^T X = \begin{pmatrix} 0 & \cdots & 0 & (X_j^\perp)^T X_j & 0 & \cdots & 0 \end{pmatrix}.
+$$
+
+Moreover, since $$(I - P_{-j})$$ is symmetric and idempotent:
+
+$$
+(X_j^\perp)^T X_j = X_j^T (I - P_{-j}) X_j = X_j^T (I - P_{-j})^T (I - P_{-j}) X_j = \|X_j^\perp\|_2^2.
+$$
+
+Hence
+
+$$
+\frac{(X_j^\perp)^T Y}{\|X_j^\perp\|_2^2} = \frac{\|X_j^\perp\|_2^2 \, \hat{\beta}_j}{\|X_j^\perp\|_2^2} = \hat{\beta}_j.
+$$
+
+Finally, taking the variance using $$\operatorname{Var}(Y) = \sigma^2 I$$ yields:
+
+$$
+\operatorname{Var}(\hat{\beta}_j) = \frac{(X_j^\perp)^T (\sigma^2 I) X_j^\perp}{\|X_j^\perp\|_2^4} = \frac{\sigma^2}{\|X_j^\perp\|_2^2}.
+$$
+
+### Geometrical Takeaway
+
+Applying Section 1 with $$U = X_j$$, $$\mathcal{V} = \operatorname{Im}(X_{-j}) = \operatorname{span}(X_1, \dots, X_{j-1}, X_{j+1}, \dots, X_p)$$, and $$\Pi_{\mathcal{V}}(U) = P_{-j} X_j$$ gives $$\varepsilon = X_j^\perp$$.
+
+If $$X_j$$ is strongly correlated with even a single other predictor $$X_i$$ (with correlation $$r_{ij}$$), then
+
+$$
+\|X_j^\perp\|_2^2 \le (1 - r_{ij}^2) \|X_j\|_2^2 \implies \operatorname{Var}(\hat{\beta}_j) \ge \frac{\sigma^2}{(1 - r_{ij}^2) \|X_j\|_2^2}.
+$$
+
+As $$|r_{ij}| \to 1$$, the orthogonal component $$X_j^\perp$$ shrinks toward zero, causing $$\|X_j^\perp\|_2^{-2}$$—and therefore **the variance of $$\hat{\beta}_j$$**—to blow up. In other words, when two predictors are highly correlated, OLS cannot reliably separate their individual effects, leading to unstable coefficient estimates.
+
+<figure class="figure--sm">
+<img src="/images/correlated-features/projections_2.png" alt="Geometrical interpretation showing how adding a correlated feature X_i shrinks the orthogonal component X_j^perp">
+<figcaption>Figure 3: Geometrical interpretation. Adding a predictor <em>X</em><sub>i</sub> highly correlated with <em>X</em><sub>j</sub> (bottom) collapses the orthogonal component <em>X</em><sub>j</sub><sup>&perp;</sup>, inflating Var(&beta;&#770;<sub>j</sub>).</figcaption>
+</figure>
+
+---
+
+## Further Reading {#further-reading}
+
+- **Eigenvalue & SVD perspective:** [*Why Exclude Highly Correlated Features When Building a Regression Model*](https://towardsdatascience.com/why-exclude-highly-correlated-features-when-building-regression-model-34d77a90ea8e) on Towards Data Science.
+- **Downloadable notes:** [Correlated features — Linear Regression (PDF)](/files/Correlated%20features%20-%20Linear%20Regression.pdf).
